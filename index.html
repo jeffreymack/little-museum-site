@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Little Museum | A museum for your child’s art</title>
+  <meta name="description" content="Turn your child’s drawings into a gallery on your iPhone. Save the stories behind the art in their own voice and share favorites with family.">
+  <meta name="theme-color" content="#fcfaf5">
+  <link rel="icon" href="app-icon.png">
+  <link rel="apple-touch-icon" href="app-icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="museum.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="defs" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="pencil" x="-25%" y="-25%" width="150%" height="150%">
+        <feTurbulence type="fractalNoise" baseFrequency=".52" numOctaves="3" result="grain" seed="46"/>
+        <feDisplacementMap in="SourceGraphic" in2="grain" scale="4" xChannelSelector="R" yChannelSelector="B" result="edge"/>
+        <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  4 0 0 0 -1" result="bite"/>
+        <feComposite in="edge" in2="bite" operator="in"/>
+      </filter>
+      <symbol id="sun" viewBox="-18 -18 36 36">
+        <path fill="#ffbf33" d="M17.5 0L11.4 3.1 15.3 8.7 8.5 8.3 8.9 15 3 11.4 0 17.5 -3.2 11.5 -8.9 15.3 -8.5 8.6 -15.3 8.8 -11.4 3.2 -17.5 0 -11.6 -3.2 -15.2 -8.8 -8.6 -8.6 -8.8 -15.3 -3 -11.3 0 -17.5 3.1 -11.4 8.9 -15.3 8.5 -8.3 15.3 -8.7 11.4 -3.2Z"/>
+        <g transform="rotate(-8)" stroke="#183e35" fill="none" stroke-linecap="round">
+          <path d="M-4.1 -3v2.4M4.1 -3v2.4" stroke-width="2.2"/><path d="M-5.6 3C-4 8 4 8 5.6 3" stroke-width="1.65"/>
+        </g>
+      </symbol>
+      <symbol id="iphone" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="5.4" y="1.6" width="13.2" height="20.8" rx="3.3"/><path d="M10.5 4h3M10.7 19.6h2.6"/></g>
+      </symbol>
+      <symbol id="spark" viewBox="0 0 95 85">
+        <g filter="url(#pencil)" stroke="currentColor" stroke-linecap="round" fill="none">
+          <path stroke-width="8" d="M8 60l41 12M33 16l31 36M82 6l1 36"/>
+          <path stroke-width="3" d="M4 58l40 17M35 12l25 38M86 9l-5 29"/>
+        </g>
+      </symbol>
+      <symbol id="heart" viewBox="0 0 108 92">
+        <g filter="url(#pencil)" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+          <path stroke-width="6.5" d="M53 85C48 77 -2 47 9 19C18 -3 42 8 52 31C65 -2 101 0 100 25C98 48 71 66 53 85Z"/>
+          <path stroke-width="2.6" d="M58 87C34 65 1 46 6 25C10 -3 42 2 51 34C60 7 102 -7 103 23C104 40 78 63 50 83"/>
+        </g>
+      </symbol>
+      <symbol id="star" viewBox="0 0 90 90">
+        <path d="M40 6L31 79 81 28 8 35 72 74 39 7 34 66" filter="url(#pencil)" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="5.5"/>
+      </symbol>
+    </defs>
+  </svg>
+  <header id="top" class="wrap">
+    <a class="brand" href="#top" aria-label="Little Museum home"><svg aria-hidden="true"><use href="#sun"/></svg>Little Museum</a>
+    <nav aria-label="Main">
+      <a href="#tour">How it works</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="button small" href="#coming-soon" data-download><svg aria-hidden="true"><use href="#iphone"/></svg>Get the app</a>
+  </header>
+  <main id="main">
+    <section aria-labelledby="intro" class="hero wrap">
+      <div class="pitch">
+        <h1 id="intro">A museum for<br>your <span>child’s art.<svg class="underline" viewBox="0 0 368 28" preserveAspectRatio="none" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-linecap="round" filter="url(#pencil)">
+            <path d="M6 22Q153 -7 362 12" stroke-width="6.5"/>
+            <path d="M3 21Q182 -4 358 13Q177 0 65 22" stroke-width="2.6"/>
+          </g>
+        </svg></span></h1>
+        <p>Turn the drawings on your fridge into a gallery on your iPhone. Save the stories behind each piece in your child’s own voice.</p>
+        <div class="actions">
+          <a class="button" href="#coming-soon" data-download><svg aria-hidden="true"><use href="#iphone"/></svg>Get the app</a>
+          <a class="tour-link" href="#tour"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.5" stroke="currentColor" stroke-width="1.7" fill="none"/><path d="M10.7 8.4q-.8-.45-.8.6v8q0 1 .8.6l6.6-4q.9-.6 0-1.2Z" fill="currentColor"/></svg>Take a tour</a>
+        </div>
+        <p class="release">Coming soon to the App Store</p>
+      </div>
+      <div class="collage">
+        <div class="print family" aria-hidden="true"><img src="art6.jpg" alt=""><i></i></div>
+        <div class="print dinosaur" aria-hidden="true"><img src="art5.jpg" alt=""><i></i></div>
+        <div class="print flowers" aria-hidden="true"><img src="art1.jpg" alt=""></div>
+        <div class="phone main-phone">
+          <div class="screen"><img src="gallery.jpg" width="804" height="1748" fetchpriority="high" alt="Little Museum on iPhone showing The Whale Bus, a smiling blue whale in an oak frame, with a button to listen to the artist."></div>
+        </div>
+        <svg class="sketch spark" aria-hidden="true"><use href="#spark"/></svg>
+        <svg class="sketch heart" aria-hidden="true"><use href="#heart"/></svg>
+        <svg class="sketch star" aria-hidden="true"><use href="#star"/></svg>
+      </div>
+    </section>
+    <section class="tour" id="tour" aria-labelledby="tour-title">
+      <div class="wrap split">
+        <div class="tour-visual">
+          <div class="phone tour-phone">
+            <div class="screen" id="example">
+              <img id="walkthrough" loading="lazy" src="camera.jpg" width="804" height="1748" alt="The camera detects the edges of a drawing on a wooden table.">
+            </div>
+          </div>
+          <svg class="sketch spark" aria-hidden="true"><use href="#spark"/></svg>
+          <svg class="sketch star" aria-hidden="true"><use href="#star"/></svg>
+        </div>
+        <div class="steps">
+          <h2 id="tour-title">How it works</h2>
+          <div id="chapters">
+            <div class="step">
+              <h3><button type="button" aria-expanded="true" aria-disabled="true" aria-controls="scan-info" data-image="camera">
+                <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 10V5q0-2 2-2h5M18 3h5q2 0 2 2v5M25 18v5q0 2-2 2h-5M10 25H5q-2 0-2-2v-5"/><circle cx="14" cy="14" r="6"/></svg>
+                Scan a drawing</button></h3>
+              <p id="scan-info">Point your camera at a drawing. Little Museum finds the edges and straightens the page. Already snapped a photo? Import it from Photos.</p>
+            </div>
+            <div class="step">
+              <h3><button type="button" aria-expanded="false" aria-controls="voice-info" data-image="record">
+                <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 12v4m5-9v14m6-18v22m6-18v14m5-9v4"/></svg>
+                Let them tell the story</button></h3>
+              <p id="voice-info" hidden>Hand them the phone and ask what’s happening in the picture. Record their voice while they point out the little details.</p>
+            </div>
+            <div class="step">
+              <h3><button type="button" aria-expanded="false" aria-controls="keep-info" data-image="collection">
+                <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="3" width="9" height="9" rx="2"/><rect x="16" y="3" width="9" height="9" rx="2"/><rect x="3" y="16" width="9" height="9" rx="2"/><rect x="16" y="16" width="9" height="9" rx="2"/></svg>
+                Build their collection</button></h3>
+              <p id="keep-info" hidden>Give each artist a gallery of their own. Add dates, titles and notes, then gather favorites into an exhibition for family night.</p>
+            </div>
+            <div class="step">
+              <h3><button type="button" aria-expanded="false" aria-controls="share-info" data-image="tour">
+                <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M8 11H5q-2 0-2 2v10q0 2 2 2h18q2 0 2-2V13q0-2-2-2h-3M14 17V3m-6 6 6-6 6 6"/></svg>
+                Replay it together</button></h3>
+              <p id="share-info" hidden>Listen back as a spotlight follows each tap they made. Send a framed picture or share the whole story as a video.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="gallery" class="wrap split gallery" aria-labelledby="gallery-title">
+      <div class="gallery-text">
+        <h2 id="gallery-title">Make it theirs.</h2>
+        <p>Try a drawing from the sample gallery. Pick a room and a frame to see how it looks on the wall.</p>
+      </div>
+      <figure class="preview">
+        <div class="wall" id="wall">
+          <img id="backdrop" src="room0.jpg" loading="lazy" width="619" height="619" alt="">
+          <div id="frame" class="frame oak">
+            <img id="art" src="art3.jpg" alt="An orange tiger with a big smile and a striped tail." width="412" height="412" loading="lazy">
+          </div>
+        </div>
+        <figcaption aria-live="polite"><span id="caption">Tangerine</span><span id="description">Gallery · Oak frame</span></figcaption>
+      </figure>
+      <div class="customize">
+        <fieldset><legend>Artwork</legend>
+          <div class="choices works" id="works"></div>
+        </fieldset>
+        <fieldset><legend>Room</legend>
+          <div class="choices rooms" id="rooms"></div>
+        </fieldset>
+        <fieldset><legend>Frame</legend>
+          <div class="choices frames" id="frames"></div>
+        </fieldset>
+      </div>
+    </section>
+    <section id="faq" class="faq" aria-labelledby="faq-title">
+      <div class="wrap split">
+        <div>
+          <h2 id="faq-title">A few questions</h2>
+          <svg class="sketch heart" aria-hidden="true"><use href="#heart"/></svg>
+        </div>
+        <div class="questions">
+          <details><summary>Can I save art for more than one child?</summary>
+            <p>Yes. Give each child their own artist profile with a name or nickname. You can browse each collection separately or put everyone’s work in the same exhibition.</p></details>
+          <details><summary>Do I need an account?</summary>
+            <p>No. You can scan art, record stories and browse your collection on your iPhone without a Little Museum login. Personal sync and shared family galleries are optional and use iCloud Drive.</p></details>
+          <details><summary>Who can see my child’s art?</summary>
+            <p>Your collection stays on your iPhone by default. You choose which pieces to share. You can send a picture or video directly, or invite relatives to a separate family gallery through iCloud Drive. Artist names, titles and recordings are off by default in the family gallery.</p></details>
+          <details><summary>Can I back up the collection?</summary>
+            <p>Yes. Save a dated backup from Little Museum to a private folder in Files. You can restore it in the app. Keep a separate backup even if you use personal sync.</p></details>
+          <details id="availability"><summary>When can I download it?</summary>
+            <p>Little Museum is coming soon to the App Store for iPhones running iOS 17 or later. We’ll add the download link here when it’s available.</p></details>
+        </div>
+      </div>
+    </section>
+    <section class="closing" aria-labelledby="end-title">
+      <div class="wrap">
+        <svg class="sun" aria-hidden="true"><use href="#sun"/></svg>
+        <h2 id="end-title">Give their art a home.</h2>
+        <p>Coming soon to iPhone.</p>
+        <a class="button light" href="#coming-soon" data-download><svg aria-hidden="true"><use href="#iphone"/></svg>Get the app</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="#top">Little Museum</a>
+      <span>© 2026 Other Company</span>
+    </div>
+  </footer>
+  <dialog id="coming-soon" aria-labelledby="soon-title" aria-describedby="soon-copy">
+    <button type="button" class="dismiss" aria-label="Close" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M6 18 18 6"/></svg></button>
+    <svg class="sun" aria-hidden="true"><use href="#sun"/></svg>
+    <h2 id="soon-title">Coming soon to iPhone</h2>
+    <p id="soon-copy">Little Museum isn’t on the App Store yet. While you’re here, try hanging a few pieces in the sample gallery.</p>
+    <a href="#gallery" class="button">Try the gallery</a>
+  </dialog>
+</body>
+</html>
